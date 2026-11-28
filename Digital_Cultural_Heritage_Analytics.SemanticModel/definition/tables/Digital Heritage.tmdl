@@ -1,0 +1,126 @@
+table 'Digital Heritage'
+	lineageTag: 258b27b9-0dd9-44d0-b4fa-096e5efe5d95
+
+	measure 'Total Samples' = DISTINCTCOUNT('Digital Heritage'[Sample_ID])
+		formatString: #,0
+		lineageTag: 218121a5-5978-42f7-ab77-d47aab9452c2
+
+	measure 'Total Traditions' = DISTINCTCOUNT('Digital Heritage'[Tradition_Name])
+		formatString: #,0
+		lineageTag: 2dc721b1-b1ce-4208-878d-52ff4330a1af
+
+	measure 'Total Regions' = DISTINCTCOUNT('Digital Heritage'[Region])
+		formatString: #,0
+		lineageTag: 76ce93fb-3307-4cdc-a76c-120b7ab901f7
+
+	measure 'Average Duration (Minutes)' = AVERAGE('Digital Heritage'[Duration_Minutes])
+		formatString: 0.00
+		lineageTag: 0a7f5c64-3cbf-4775-a4dd-440671af1c64
+
+	measure 'Average Authenticity Score' = AVERAGE('Digital Heritage'[Authenticity_Score])
+		formatString: 0.00%
+		lineageTag: d6ac5ff3-709f-4c3d-af83-31adcf472299
+
+	column Sample_ID
+		dataType: string
+		lineageTag: bcd87b1c-8853-4831-b30f-2c2ee91bd367
+		summarizeBy: none
+		sourceColumn: Sample_ID
+
+	column Tradition_Name
+		dataType: string
+		lineageTag: d76ec21d-6226-4b57-864c-3b937aa62533
+		summarizeBy: none
+		sourceColumn: Tradition_Name
+
+	column Region
+		dataType: string
+		lineageTag: 1fc0b219-1642-4c90-9991-a0ce7aa27756
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Duration_s
+		dataType: int64
+		formatString: #,0
+		lineageTag: a7906441-e979-4b30-8fd6-d04fc645c5ef
+		summarizeBy: sum
+		sourceColumn: Duration_s
+
+	column Duration_Minutes
+		dataType: double
+		formatString: 0.00
+		lineageTag: cc7d4beb-cae3-469d-983d-7d26fcf674d5
+		summarizeBy: sum
+		sourceColumn: Duration_Minutes
+
+	column Participants
+		dataType: int64
+		formatString: #,0
+		lineageTag: ea56f779-d490-48d1-bcba-e8afb3f9d875
+		summarizeBy: sum
+		sourceColumn: Participants
+
+	column Language
+		dataType: string
+		lineageTag: a6001068-beec-40f0-b031-06a7306315d7
+		summarizeBy: none
+		sourceColumn: Language
+
+	column Motion_Complexity
+		dataType: double
+		formatString: 0.00
+		lineageTag: d6882517-a8f0-4a58-ab10-b2b607aeb8fc
+		summarizeBy: average
+		sourceColumn: Motion_Complexity
+
+	column Audio_Rhythm
+		dataType: double
+		formatString: 0.00
+		lineageTag: da41687f-f51e-4ceb-92e2-9a4c5aaa9b69
+		summarizeBy: average
+		sourceColumn: Audio_Rhythm
+
+	column Text_Sentiment
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4db8bf9b-3bb9-453f-9290-b9596d6ebbb9
+		summarizeBy: average
+		sourceColumn: Text_Sentiment
+
+	column Authenticity_Score
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9d3d07e0-8cd1-4bcf-9ab1-97b161974b80
+		summarizeBy: average
+		sourceColumn: Authenticity_Score
+
+	column SSIM
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6bcc1e19-e5f3-43fc-80ef-59a80fa00c7a
+		summarizeBy: average
+		sourceColumn: SSIM
+
+	column FID
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5058c229-7dfb-4acc-9155-bb24c8bdd970
+		summarizeBy: average
+		sourceColumn: FID
+
+	column Target
+		dataType: string
+		lineageTag: 2e25db34-04d7-47f4-83fb-36e6c8276402
+		summarizeBy: none
+		sourceColumn: Target
+
+	partition 'Digital Heritage' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\PC\OneDrive\Desktop\Digital-Archive-Dashboard\Digital_Heritage_Clean.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Sample_ID", type text}, {"Tradition_Name", type text}, {"Region", type text}, {"Duration_s", Int64.Type}, {"Duration_Minutes", type number}, {"Participants", Int64.Type}, {"Language", type text}, {"Motion_Complexity", type number}, {"Audio_Rhythm", type number}, {"Text_Sentiment", type number}, {"Authenticity_Score", type number}, {"SSIM", type number}, {"FID", type number}, {"Target", type text}}, "en-US")
+				in
+					#"Changed Type"
+

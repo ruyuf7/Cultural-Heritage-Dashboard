@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Digital Cultural Heritage Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "425a17e1-6b97-45bd-b22d-8507f1c69c18"
+  }
+}

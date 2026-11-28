@@ -89,5 +89,20 @@ in
 
 ## Files
 
-- `images/dashboard.png`: dashboard screenshot
-- `Digital_Cultural_Heritage_Analytics.pdf`: PDF export of the dashboard
+```
+├── Chinese_Cultural_Preservation_Dataset.csv          # Raw dataset from Kaggle (unchanged)
+├── Digital_Heritage_Clean.csv                         # Cleaned dataset used by the dashboard
+├── DATA_DICTIONARY.md                                 # Column descriptions and data types
+├── Digital_Cultural_Heritage_Analytics.pbip           # Power BI project, open this in Power BI Desktop
+├── Digital_Cultural_Heritage_Analytics.Report/        # Report layout, visuals and theme
+├── Digital_Cultural_Heritage_Analytics.SemanticModel/ # Data model, Power Query and DAX measures
+├── Digital_Cultural_Heritage_Analytics.pdf            # PDF export of the dashboard
+└── images/dashboard.png                               # Dashboard screenshot
+```
+
+## How to open the dashboard
+
+1. Clone or download this repository.
+2. Open `Digital_Cultural_Heritage_Analytics.pbip` in Power BI Desktop. If the project format is turned off, enable it under *File → Options → Preview features → Power BI Project (.pbip) save option*.
+3. The data source points to a local path. Go to *Transform data → Data source settings → Change Source* and select `Digital_Heritage_Clean.csv` from where you saved the repository.
+4. Click **Refresh**.

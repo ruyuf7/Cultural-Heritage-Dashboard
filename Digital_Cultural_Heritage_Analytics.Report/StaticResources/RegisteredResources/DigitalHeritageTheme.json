@@ -1,0 +1,40 @@
+{
+  "name": "DigitalHeritageTheme.json",
+  "dataColors": [
+    "#2A9D8F",
+    "#457B9D",
+    "#E9A03B",
+    "#8D6E9F",
+    "#D77A61",
+    "#5C8D89",
+    "#7A9E35",
+    "#A66E4E"
+  ],
+  "foreground": "#16324F",
+  "foregroundNeutralSecondary": "#627487",
+  "background": "#F5F7FA",
+  "backgroundLight": "#FFFFFF",
+  "tableAccent": "#2A9D8F",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16324F"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16324F"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16324F"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#334155"
+    }
+  }
+}
